@@ -1,7 +1,7 @@
 # Use zsh explicitly for all recipes
 set shell := ["zsh", "-uc"]
 
-year := "2025" # Change to 2026 once December arrives
+year := "2026"
 base_url := "https://adventofcode.com"
 
 # List available recipes

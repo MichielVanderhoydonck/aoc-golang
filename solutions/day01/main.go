@@ -6,7 +6,7 @@ import (
     "fmt"
     "os"
     "slices"
-	"strconv"
+    "strconv"
 )
 
 type Entry struct {
@@ -26,7 +26,12 @@ func main() {
 
     scanner := bufio.NewScanner(fileHandle)
     for scanner.Scan() {
-		value, _ := strconv.Atoi(scanner.Text())
+        value, err := strconv.Atoi(scanner.Text())
+        if err != nil {
+            fmt.Fprintf(os.Stderr, "Invalid input: %v\n", err)
+            return
+        }
+
         occurrence[value]++
     }
 
@@ -44,19 +49,18 @@ func main() {
         })
     }
 
+    slices.SortFunc(entries, func(a, b Entry) int {
+        return cmp.Compare(a.Count, b.Count)
+    })
+
     fmt.Println("Part 1:", part1(entries))
     fmt.Println("Part 2:", part2(entries))
 }
 
 func part1(entries []Entry) int {
-    sorted := slices.Clone(entries)
-
-    slices.SortFunc(sorted, func(a, b Entry) int {
-        return cmp.Compare(b.Count, a.Count)
-    })
-
     result := 1
-    for _, entry := range sorted[:min(3, len(sorted))] {
+
+    for _, entry := range entries[len(entries)-min(3, len(entries)):] {
         result *= entry.Value
     }
 
@@ -64,14 +68,9 @@ func part1(entries []Entry) int {
 }
 
 func part2(entries []Entry) int {
-    sorted := slices.Clone(entries)
-
-    slices.SortFunc(sorted, func(a, b Entry) int {
-        return cmp.Compare(a.Count, b.Count)
-    })
-
     result := 1
-    for _, entry := range sorted[:min(3, len(sorted))] {
+
+    for _, entry := range entries[:min(3, len(entries))] {
         result *= entry.Value
     }
 

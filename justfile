@@ -17,7 +17,7 @@ get day:
     else \
         echo "Fetching input for {{year}} Day {{day}}..."; \
         curl -s --location \
-            -H "Cookie: session=$AOC_SESSION" \
+            -H "Cookie: session=53616c7465645f5f6be5d3ebe5108ea153c11d36370d188138318c4c4372dd176ac042070c5c3e600d67e786b89fdba9d59e9dd3d0dc3943b03494cbe09a035a" \
             "{{base_url}}/{{year}}/day/{{day}}/input" \
             -o "solutions/day$padd/input.txt"; \
         echo "Saved to solutions/day$padd/input.txt"; \
@@ -30,7 +30,6 @@ new day: (get day)
     if [ ! -f "$d/main.go" ]; then \
         echo "Creating boilerplate for Day {{day}}..."; \
         printf 'package main\n\nimport (\n\t"fmt"\n\t"os"\n\t"strings"\n)\n\nfunc main() {\n\tdata, _ := os.ReadFile("input.txt")\n\tinput := strings.TrimSpace(string(data))\n\t\n\tfmt.Println("Part 1:", part1(input))\n\tfmt.Println("Part 2:", part2(input))\n}\n\nfunc part1(input string) int {\n\treturn 0\n}\n\nfunc part2(input string) int {\n\treturn 0\n}\n' > "$d/main.go"; \
-        touch "$d/sample.txt"; \
         echo "Boilerplate ready in $d/"; \
     else \
         echo "Boilerplate already exists for Day {{day}}."; \
